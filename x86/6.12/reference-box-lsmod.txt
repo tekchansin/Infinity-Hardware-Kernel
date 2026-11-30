@@ -1,0 +1,219 @@
+Module                  Size  Used by
+hid_generic            12288  0
+nft_nat                12288  4
+dm_mod                221184  0
+vhost_net              36864  1
+vhost                  69632  1 vhost_net
+vhost_iotlb            16384  1 vhost
+tap                    36864  1 vhost_net
+xt_physdev             12288  0
+nft_meta_bridge        12288  2
+ebt_arp                12288  4
+ebt_ip                 12288  2
+udp_diag               12288  0
+tcp_diag               12288  0
+inet_diag              28672  2 tcp_diag,udp_diag
+tun                    69632  5 vhost_net
+iptable_nat            12288  1
+iptable_filter         12288  0
+nft_redir              12288  8
+nft_fib_inet           12288  8
+nft_fib_ipv4           12288  5 nft_fib_inet
+nft_fib_ipv6           12288  1 nft_fib_inet
+nft_fib                12288  3 nft_fib_ipv6,nft_fib_ipv4,nft_fib_inet
+nft_masq               12288  5
+nft_ct                 28672  20
+nft_reject_ipv4        12288  3
+nf_reject_ipv4         16384  1 nft_reject_ipv4
+nft_reject             12288  1 nft_reject_ipv4
+act_csum               16384  1
+cls_u32                28672  1
+sch_htb                36864  1
+nf_conntrack_netlink    61440  0
+xt_nat                 12288  138
+xt_tcpudp              16384  2
+veth                   40960  0
+xt_conntrack           12288  2
+xt_MASQUERADE          16384  3
+bridge                393216  1 nft_meta_bridge
+stp                    12288  1 bridge
+llc                    16384  2 bridge,stp
+xt_set                 20480  0
+ip_set                 69632  1 xt_set
+nft_chain_nat          12288  27
+nf_nat                 65536  7 nft_nat,xt_nat,nft_redir,nft_masq,nft_chain_nat,iptable_nat,xt_MASQUERADE
+nf_conntrack          204800  9 xt_conntrack,nf_nat,nft_ct,nft_nat,xt_nat,nft_redir,nf_conntrack_netlink,nft_masq,xt_MASQUERADE
+nf_defrag_ipv6         24576  1 nf_conntrack
+nf_defrag_ipv4         12288  1 nf_conntrack
+xt_addrtype            12288  4
+nft_compat             20480  150
+xfrm_user              69632  1
+xfrm_algo              16384  1 xfrm_user
+qrtr                   57344  2
+rfcomm                106496  2
+cmac                   12288  3
+algif_hash             12288  1
+algif_skcipher         12288  1
+af_alg                 36864  6 algif_hash,algif_skcipher
+bnep                   36864  2
+binfmt_misc            28672  1
+zfs                  6709248  6
+spl                   159744  1 zfs
+snd_aloop              40960  1
+snd_sof_pci_intel_tgl    12288  0
+snd_sof_pci_intel_cnl    20480  1 snd_sof_pci_intel_tgl
+snd_sof_intel_hda_generic    36864  2 snd_sof_pci_intel_tgl,snd_sof_pci_intel_cnl
+soundwire_intel        73728  1 snd_sof_intel_hda_generic
+soundwire_generic_allocation    12288  1 soundwire_intel
+soundwire_cadence      45056  1 soundwire_intel
+drm_ttm_helper         16384  0
+snd_sof_intel_hda_common   184320  3 snd_sof_intel_hda_generic,snd_sof_pci_intel_tgl,snd_sof_pci_intel_cnl
+snd_soc_hdac_hda       28672  1 snd_sof_intel_hda_common
+snd_sof_intel_hda_mlink    36864  3 soundwire_intel,snd_sof_intel_hda_common,snd_sof_intel_hda_generic
+snd_sof_intel_hda      24576  2 snd_sof_intel_hda_common,snd_sof_intel_hda_generic
+snd_hda_codec_hdmi     98304  1
+snd_sof_pci            24576  3 snd_sof_intel_hda_generic,snd_sof_pci_intel_tgl,snd_sof_pci_intel_cnl
+snd_sof_xtensa_dsp     16384  1 snd_sof_intel_hda_generic
+snd_sof               397312  5 snd_sof_pci,snd_sof_intel_hda_common,snd_sof_intel_hda_generic,snd_sof_intel_hda,snd_sof_pci_intel_cnl
+snd_sof_utils          16384  1 snd_sof
+snd_soc_acpi_intel_match   126976  3 snd_sof_intel_hda_generic,snd_sof_pci_intel_tgl,snd_sof_pci_intel_cnl
+intel_rapl_msr         20480  0
+snd_soc_acpi           16384  2 snd_soc_acpi_intel_match,snd_sof_intel_hda_generic
+intel_rapl_common      53248  1 intel_rapl_msr
+soundwire_bus         126976  3 soundwire_intel,soundwire_generic_allocation,soundwire_cadence
+x86_pkg_temp_thermal    16384  0
+intel_powerclamp       16384  0
+snd_soc_avs           212992  0
+coretemp               16384  0
+kvm_intel             417792  4
+snd_soc_hda_codec      24576  1 snd_soc_avs
+snd_hda_ext_core       36864  6 snd_soc_avs,snd_soc_hda_codec,snd_sof_intel_hda_common,snd_soc_hdac_hda,snd_sof_intel_hda_mlink,snd_sof_intel_hda
+rtw88_8821ce           12288  0
+kvm                  1396736  3 kvm_intel
+snd_soc_core          421888  6 snd_soc_avs,snd_soc_hda_codec,soundwire_intel,snd_sof,snd_sof_intel_hda_common,snd_soc_hdac_hda
+rtw88_8821c            98304  1 rtw88_8821ce
+rtw88_pci              32768  1 rtw88_8821ce
+irqbypass              12288  1 kvm
+snd_compress           28672  2 snd_soc_avs,snd_soc_core
+crct10dif_pclmul       12288  1
+i915                 4386816  1
+ghash_clmulni_intel    16384  0
+snd_pcm_dmaengine      16384  1 snd_soc_core
+sha512_ssse3           53248  0
+rtw88_core            237568  2 rtw88_pci,rtw88_8821c
+sha256_ssse3           32768  0
+snd_hda_intel          61440  0
+snd_usb_audio         516096  0
+sha1_ssse3             32768  0
+mac80211             1458176  2 rtw88_pci,rtw88_core
+snd_intel_dspcfg       40960  5 snd_soc_avs,snd_hda_intel,snd_sof,snd_sof_intel_hda_common,snd_sof_intel_hda_generic
+snd_usbmidi_lib        53248  1 snd_usb_audio
+aesni_intel           122880  4
+snd_intel_sdw_acpi     16384  2 snd_intel_dspcfg,snd_sof_intel_hda_generic
+snd_rawmidi            53248  1 snd_usbmidi_lib
+btusb                  81920  0
+snd_hda_codec         217088  6 snd_soc_avs,snd_hda_codec_hdmi,snd_soc_hda_codec,snd_hda_intel,snd_soc_hdac_hda,snd_sof_intel_hda
+gf128mul               16384  1 aesni_intel
+btrtl                  36864  1 btusb
+snd_seq_device         16384  1 snd_rawmidi
+snd_hda_core          143360  9 snd_soc_avs,snd_hda_codec_hdmi,snd_soc_hda_codec,snd_hda_intel,snd_hda_ext_core,snd_hda_codec,snd_sof_intel_hda_common,snd_soc_hdac_hda,snd_sof_intel_hda
+mc                     94208  1 snd_usb_audio
+crypto_simd            16384  1 aesni_intel
+snd_hwdep              20480  2 snd_usb_audio,snd_hda_codec
+libarc4                12288  1 mac80211
+btintel                69632  1 btusb
+cryptd                 28672  3 crypto_simd,ghash_clmulni_intel
+snd_pcm               188416  15 snd_soc_avs,snd_hda_codec_hdmi,snd_hda_intel,snd_usb_audio,snd_hda_codec,soundwire_intel,snd_sof,snd_sof_intel_hda_common,snd_compress,snd_soc_core,snd_sof_utils,snd_aloop,snd_hda_core,snd_pcm_dmaengine
+btbcm                  24576  1 btusb
+rapl                   20480  0
+btmtk                  32768  1 btusb
+snd_timer              53248  2 snd_aloop,snd_pcm
+drm_buddy              12288  1 i915
+intel_cstate           20480  0
+cfg80211             1404928  2 rtw88_core,mac80211
+evdev                  28672  11
+intel_uncore          262144  0
+bluetooth            1097728  30 btrtl,btmtk,btintel,btbcm,bnep,btusb,rfcomm
+usbhid                 77824  0
+pcspkr                 12288  0
+drm_display_helper    274432  1 i915
+wmi_bmof               12288  0
+cec                    69632  2 drm_display_helper,i915
+rc_core                73728  1 cec
+hid                   262144  2 usbhid,hid_generic
+snd                   151552  15 snd_seq_device,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_usb_audio,snd_usbmidi_lib,snd_hda_codec,snd_sof,snd_timer,snd_compress,snd_soc_core,snd_aloop,snd_pcm,snd_rawmidi
+mei_me                 57344  0
+ecdh_generic           16384  2 bluetooth
+ttm                   102400  2 drm_ttm_helper,i915
+mei                   188416  1 mei_me
+drm_kms_helper        253952  3 drm_display_helper,drm_ttm_helper,i915
+ch341                  28672  0
+soundcore              16384  1 snd
+i2c_algo_bit           16384  1 i915
+igen6_edac             28672  0
+usbserial              73728  1 ch341
+rfkill                 40960  4 bluetooth,cfg80211
+intel_pmc_core        122880  0
+intel_vsec             20480  1 intel_pmc_core
+pmt_telemetry          16384  1 intel_pmc_core
+acpi_pad              184320  0
+pmt_class              16384  1 pmt_telemetry
+acpi_tad               20480  0
+button                 24576  0
+sg                     45056  0
+nvme_fabrics           40960  0
+nvme_keyring           16384  1 nvme_fabrics
+nvme_core             225280  1 nvme_fabrics
+nf_tables             368640  2955 nft_meta_bridge,nft_reject_ipv4,nft_ct,nft_compat,nft_nat,nft_fib_ipv6,nft_redir,nft_fib_ipv4,nft_masq,nft_chain_nat,nft_reject,nft_fib,nft_fib_inet
+drm                   774144  7 drm_kms_helper,drm_display_helper,drm_buddy,drm_ttm_helper,i915,ttm
+libcrc32c              12288  4 nf_conntrack,nf_nat,nf_tables,act_csum
+nvme_auth              24576  1 nvme_core
+efi_pstore             12288  0
+configfs               69632  1
+nfnetlink              20480  6 nft_compat,nf_conntrack_netlink,nf_tables,ip_set
+zstd                   12288  0
+zram                   49152  1
+lz4hc_compress         20480  1 zram
+lz4_compress           24576  1 zram
+efivarfs               28672  1
+ip_tables              28672  2 iptable_filter,iptable_nat
+x_tables               53248  13 xt_conntrack,iptable_filter,nft_compat,xt_tcpudp,xt_addrtype,xt_physdev,xt_nat,ebt_arp,xt_set,ebt_ip,ip_tables,iptable_nat,xt_MASQUERADE
+autofs4                57344  2
+overlay               217088  12
+nls_ascii              12288  4
+nls_cp437              16384  4
+vfat                   24576  4
+fat                   102400  1 vfat
+ext4                 1146880  3
+crc16                  12288  2 bluetooth,ext4
+mbcache                16384  1 ext4
+jbd2                  200704  1 ext4
+uas                    32768  2
+usb_storage            94208  3 uas
+crc32c_generic         12288  0
+sd_mod                 81920  7
+ahci                   53248  3
+libahci                61440  1 ahci
+xhci_pci               24576  0
+libata                471040  2 libahci,ahci
+iTCO_wdt               16384  0
+xhci_hcd              364544  1 xhci_pci
+r8169                 126976  0
+intel_pmc_bxt          16384  1 iTCO_wdt
+iTCO_vendor_support    12288  1 iTCO_wdt
+realtek                45056  2
+watchdog               49152  1 iTCO_wdt
+mdio_devres            12288  1 r8169
+crc32_pclmul           12288  0
+usbcore               409600  12 usbserial,xhci_hcd,snd_usb_audio,usbhid,snd_usbmidi_lib,btmtk,usb_storage,btusb,xhci_pci,uas,ch341
+scsi_mod              331776  5 sd_mod,usb_storage,uas,libata,sg
+libphy                233472  3 r8169,mdio_devres,realtek
+i2c_i801               36864  0
+crc32c_intel           16384  6
+i2c_smbus              16384  1 i2c_i801
+usb_common             16384  3 usbserial,xhci_hcd,usbcore
+scsi_common            16384  6 scsi_mod,sd_mod,usb_storage,uas,libata,sg
+fan                    24576  0
+video                  81920  1 i915
+wmi                    28672  2 video,wmi_bmof
+pinctrl_alderlake      32768  0

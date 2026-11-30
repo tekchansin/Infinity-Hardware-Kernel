@@ -1,0 +1,56 @@
+From: Infinity CoreOS <noreply@anantarultimate.com>
+Subject: [PATCH] ALSA: usb-audio: pick the ITF DSD DAC mode from the stream's format
+
+TEAC / Esoteric / Denon / Marantz DACs with QUIRK_FLAG_ITF_USB_DSD_DAC need a
+vendor request (PCM = 0, native DSD = 1) before each stream. The driver chose
+DSD whenever the altsetting *can* carry DSD_U32_BE. The TEAC UD-701N (0644:806b)
+has one altsetting with both S32_LE and DSD_U32_BE, so 32-bit PCM put the DAC in
+DSD mode: loud noise, the DAC shows DSD. Use the format the stream asked for.
+
+From https://github.com/kodxana/linux-teac-ud701n-usb-audio-fix (tested on a
+UD-701N with Linux 6.12.113: S32_LE 96k / 192k clean, native DSD512 clean).
+Not in mainline as of 2026-11-30. DoP rides S32_LE, so it stays PCM mode, as
+the code's own comment intends.
+
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -1887,7 +1887,7 @@
+ }
+
+ int snd_usb_select_mode_quirk(struct snd_usb_audio *chip,
+-			      const struct audioformat *fmt)
++			      const struct audioformat *fmt, int pcm_format)
+ {
+ 	struct usb_device *dev = chip->dev;
+ 	int err;
+@@ -1903,7 +1903,7 @@
+ 		msleep(20); /* Delay needed after setting the interface */
+
+ 		/* Vendor mode switch cmd is required. */
+-		if (fmt->formats & SNDRV_PCM_FMTBIT_DSD_U32_BE) {
++		if (pcm_format == SNDRV_PCM_FORMAT_DSD_U32_BE) {
+ 			/* DSD mode (DSD_U32) requested */
+ 			err = snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0), 0,
+ 					      USB_DIR_OUT|USB_TYPE_VENDOR|USB_RECIP_INTERFACE,
+--- a/sound/usb/quirks.h
++++ b/sound/usb/quirks.h
+@@ -38,7 +38,7 @@
+ 			   __u16 index, void *data, __u16 size);
+
+ int snd_usb_select_mode_quirk(struct snd_usb_audio *chip,
+-			      const struct audioformat *fmt);
++			      const struct audioformat *fmt, int pcm_format);
+
+ u64 snd_usb_interface_dsd_format_quirks(struct snd_usb_audio *chip,
+ 					struct audioformat *fp,
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -1532,7 +1532,7 @@
+ 	if (err < 0)
+ 		goto unlock;
+
+-	err = snd_usb_select_mode_quirk(chip, ep->cur_audiofmt);
++	err = snd_usb_select_mode_quirk(chip, ep->cur_audiofmt, ep->cur_format);
+ 	if (err < 0)
+ 		goto unlock;
+
