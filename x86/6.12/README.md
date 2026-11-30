@@ -6,7 +6,7 @@ over wired LAN and plays a USB DAC. Every driver it needs is built in (no module
 | File | What it is |
 |---|---|
 | `VERSION` | the kernel.org version built |
-| `debian-6.12.113.config` | Debian's config for this kernel version, as shipped |
+| `debian-6.12.113.config` | Debian's config for 6.12.113, as shipped (`make olddefconfig` carries it to `VERSION`) |
 | `reference-box-lsmod.txt` | the modules a reference Intel N150 mini PC had loaded under Debian |
 | `make-base.sh` → `linux-base.config` | Debian's config cut to those modules, built in (`localyesconfig`) |
 | `no-sign.config` | no module signing / lockdown (Debian's keys are not in the tree) |
@@ -19,7 +19,7 @@ over wired LAN and plays a USB DAC. Every driver it needs is built in (no module
 ## Build
 
 ```sh
-tar -xf linux-6.12.113.tar.xz && cd linux-6.12.113
+tar -xf linux-$(cat x86/6.12/VERSION).tar.xz && cd linux-$(cat x86/6.12/VERSION)
 for p in ../x86/6.12/patches/*.patch; do patch -p1 < "$p"; done
 X=../x86/6.12
 KCONFIG_CONFIG=.config scripts/kconfig/merge_config.sh -m $X/linux-base.config \
